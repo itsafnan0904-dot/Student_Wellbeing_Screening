@@ -1,0 +1,122 @@
+{
+ "intercept": 0.25588946413062136,
+ "threshold": 0.4304646753324522,
+ "numeric": [
+  {
+   "name": "Age",
+   "median": 26.0,
+   "center": 26.0,
+   "scale": 9.0,
+   "coef": -1.0584206190287515
+  },
+  {
+   "name": "Academic Pressure",
+   "median": 3.0,
+   "center": 3.0,
+   "scale": 2.0,
+   "coef": 1.7054046300042531
+  },
+  {
+   "name": "CGPA",
+   "median": 7.79,
+   "center": 7.79,
+   "scale": 2.58,
+   "coef": 0.14655408570659767
+  },
+  {
+   "name": "Study Satisfaction",
+   "median": 3.0,
+   "center": 3.0,
+   "scale": 2.0,
+   "coef": -0.4796602358905536
+  },
+  {
+   "name": "Work/Study Hours",
+   "median": 8.0,
+   "center": 8.0,
+   "scale": 6.0,
+   "coef": 0.6995578610870118
+  },
+  {
+   "name": "Financial Stress",
+   "median": 3.0,
+   "center": 3.0,
+   "scale": 2.0,
+   "coef": 1.1609809537011937
+  },
+  {
+   "name": "Pressure x FinStress",
+   "median": 9.0,
+   "center": 9.0,
+   "scale": 11.0,
+   "coef": -0.01794792959657021
+  }
+ ],
+ "ordinal": [
+  {
+   "name": "Sleep Duration",
+   "order": [
+    "Less than 5 hours",
+    "5-6 hours",
+    "7-8 hours",
+    "More than 8 hours"
+   ],
+   "mode": "Less than 5 hours",
+   "mean": 1.3936580552565483,
+   "scale": 1.1261055495346006,
+   "coef": -0.226516501105782
+  },
+  {
+   "name": "Dietary Habits",
+   "order": [
+    "Healthy",
+    "Moderate",
+    "Unhealthy"
+   ],
+   "mode": "Unhealthy",
+   "mean": 1.0987172587011123,
+   "scale": 0.7970310476526724,
+   "coef": 0.43503647269601425
+  }
+ ],
+ "nominal": [
+  {
+   "name": "Gender",
+   "categories": [
+    "Female",
+    "Male"
+   ],
+   "columns": {
+    "Male": -0.017750577129366084
+   },
+   "mode": "Male"
+  },
+  {
+   "name": "Degree Level",
+   "categories": [
+    "Bachelor",
+    "Master",
+    "PhD",
+    "School"
+   ],
+   "columns": {
+    "Bachelor": 0.09886460378510215,
+    "Master": 0.09632047547144952,
+    "PhD": 0.16161000272355716,
+    "School": -0.10931963660185036
+   },
+   "mode": "Bachelor"
+  },
+  {
+   "name": "Family History of Mental Illness",
+   "categories": [
+    "No",
+    "Yes"
+   ],
+   "columns": {
+    "Yes": 0.2704193230428453
+   },
+   "mode": "No"
+  }
+ ]
+}

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Well-being Screening</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1c2321;--muted:#5d6b66;--line:#dfe3df;--teal:#0f766e;--teal-soft:#d9efec;--amber:#b45309;--amber-soft:#fbead2;--red:#b42318;--red-soft:#fde3e0;--green:#166534;--green-soft:#dcf1e3;--radius:12px}
+@media (prefers-color-scheme:dark){:root{--bg:#121816;--card:#1a2220;--ink:#e8eeeb;--muted:#9fb0aa;--line:#2b3733;--teal:#4fd1c5;--teal-soft:#16403c;--amber:#f5b45a;--amber-soft:#3d2d12;--red:#ff8a80;--red-soft:#43201d;--green:#7bd99a;--green-soft:#173a25}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:1.65rem;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 22px;max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h2{font-size:1rem;margin:0 0 14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+label,.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px}
+.hint{font-weight:400;color:var(--muted);font-size:.82rem}
+select,input[type=number],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+select:focus,input:focus,textarea:focus,.seg input:focus-visible+span{outline:2px solid var(--teal);outline-offset:1px}
+textarea{min-height:104px;resize:vertical}
+.seg{display:flex;gap:6px}
+.seg label{flex:1;margin:0;font-weight:500}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;padding:9px 0;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;user-select:none}
+.seg input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.scale-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem;margin-top:3px}
+button{font:inherit;cursor:pointer;border-radius:8px;padding:11px 18px;border:1px solid var(--teal)}
+.primary{background:var(--teal);color:#fff;font-weight:700}
+.primary:hover{filter:brightness(1.08)}
+.ghost{background:transparent;color:var(--teal)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.empty{color:var(--muted)}
+.badge{display:inline-block;padding:4px 12px;border-radius:99px;font-weight:700;font-size:.9rem}
+.b-low{background:var(--green-soft);color:var(--green)}
+.b-mod{background:var(--amber-soft);color:var(--amber)}
+.b-high{background:var(--red-soft);color:var(--red)}
+.meter{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,var(--green-soft),var(--amber-soft) 55%,var(--red-soft));margin:16px 0 6px;border:1px solid var(--line)}
+.meter i{position:absolute;top:-5px;width:4px;height:20px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
+.meter b{position:absolute;top:-5px;width:2px;height:20px;background:var(--muted);opacity:.7}
+.legend{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted)}
+.score{font-size:2.1rem;font-weight:700;margin:6px 0 0;letter-spacing:-.02em}
+.rec{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px}
+.rec strong{display:block}
+.rec.on{border-color:var(--teal);background:var(--teal-soft)}
+.rec.off{opacity:.6}
+.safety{border:2px solid var(--red);background:var(--red-soft);color:var(--ink);border-radius:10px;padding:14px;margin-bottom:14px}
+.factors{margin:8px 0 0;padding:0;list-style:none}
+.factors li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.up{color:var(--red)}.down{color:var(--green)}
+.note{font-size:.82rem;color:var(--muted);margin-top:14px}
+.sect{margin:22px 0 14px;padding-top:16px;border-top:1px solid var(--line)}
+.sect h3{margin:0 0 2px;font-size:1rem}
+.sect p{margin:0 0 12px;color:var(--muted);font-size:.86rem}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+@media(max-width:520px){.checks{grid-template-columns:1fr}}
+.checks label{font-weight:400;display:flex;gap:8px;align-items:flex-start;margin:0;font-size:.9rem}
+.checks input{margin-top:4px}
+.tier{display:inline-block;padding:3px 10px;border-radius:99px;font-weight:700;font-size:.82rem;margin-left:6px}
+.docs{margin:8px 0 0;padding-left:20px;font-size:.9rem}
+.mail{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.mail input[type=text],.mail input[type=email]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:4px 0 8px}
+.mail label{font-size:.84rem}
+.mail .inl{display:flex;gap:8px;align-items:center;font-weight:400}
+.mail .inl input{width:auto;margin:0}
+.preview{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.82rem;max-height:220px;overflow:auto;margin-top:8px}
+.foot{margin-top:22px;font-size:.84rem;color:var(--muted)}
+.foot b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Student Well-being Screening</h1>
+  <p class="sub">Answer a few questions about your study life and how you have been feeling. The page gives a risk estimate and suggests whether a well-being session or financial aid could help. It is a screening aid, not a diagnosis.</p>
+
+  <div class="grid">
+    <form class="card" id="form" autocomplete="off">
+      <h2>Your details</h2>
+      <div class="row">
+        <div class="field"><label for="gender">Gender</label>
+          <select id="gender"><option>Female</option><option>Male</option></select></div>
+        <div class="field"><label for="age">Age</label>
+          <input type="number" id="age" min="16" max="60" value="21"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="degree">Current study level</label>
+          <select id="degree"><option value="School">School / Class 12</option><option value="Bachelor" selected>Bachelor's</option><option value="Master">Master's</option><option value="PhD">PhD</option></select></div>
+        <div class="field"><label for="cgpa">CGPA <span class="hint">(out of 10)</span></label>
+          <input type="number" id="cgpa" min="0" max="10" step="0.1" value="7.5"></div>
+      </div>
+
+      <div class="field"><span class="lab">Academic pressure</span>
+        <div class="seg" data-name="pressure"></div>
+        <div class="scale-ends"><span>very low</span><span>very high</span></div></div>
+      <div class="field"><span class="lab">Satisfaction with your studies</span>
+        <div class="seg" data-name="satisfaction"></div>
+        <div class="scale-ends"><span>very unsatisfied</span><span>very satisfied</span></div></div>
+      <div class="field"><span class="lab">Financial stress</span>
+        <div class="seg" data-name="finance"></div>
+        <div class="scale-ends"><span>none</span><span>severe</span></div></div>
+
+      <div class="row">
+        <div class="field"><label for="sleep">Sleep per night</label>
+          <select id="sleep"></select></div>
+        <div class="field"><label for="diet">Eating habits</label>
+          <select id="diet"></select></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="hours">Study hours per day <span class="hint">(0 to 12)</span></label>
+          <input type="number" id="hours" min="0" max="12" step="1" value="6"></div>
+        <div class="field"><label for="family">Family history of mental illness</label>
+          <select id="family"><option>No</option><option>Yes</option></select></div>
+      </div>
+
+      <div class="sect">
+        <h3>Financial situation <span class="hint">(optional, helps with aid)</span></h3>
+        <p>These answers are only used to estimate need for financial aid. You will be asked for proof later; nothing is verified by this page.</p>
+        <div class="row">
+          <div class="field"><label for="income">Household monthly income</label>
+            <select id="income"><option value="0">Prefer not to say / above 100,000</option><option value="25">Below 30,000</option><option value="15">30,000 to 60,000</option><option value="6">60,000 to 100,000</option></select></div>
+          <div class="field"><label for="deps">People depending on that income</label>
+            <input type="number" id="deps" min="1" max="20" value="4"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="fee">Fee payment status</label>
+            <select id="fee"><option value="0">Paid on time</option><option value="8">Paid late or with difficulty</option><option value="15">Dues pending</option><option value="20">Unable to pay</option></select></div>
+          <div class="field"><label for="earner">Main earner in the family</label>
+            <select id="earner"><option value="0">Earning normally</option><option value="8">Income has dropped</option><option value="14">Lost their job</option><option value="18">Deceased or seriously ill</option></select></div>
+        </div>
+        <div class="field"><span class="lab">Debts or loans in the family</span>
+          <div class="checks" id="debts">
+            <label><input type="checkbox" value="5" data-k="Education loan"> Education loan</label>
+            <label><input type="checkbox" value="8" data-k="Family loan or bank loan"> Family or bank loan</label>
+            <label><input type="checkbox" value="8" data-k="Medical debt"> Medical debt</label>
+            <label><input type="checkbox" value="10" data-k="Informal or moneylender debt"> Informal or moneylender debt</label>
+          </div></div>
+        <div class="field"><span class="lab">Family circumstances</span>
+          <div class="checks" id="circ">
+            <label><input type="checkbox" value="4" data-k="Single-parent household"> Single-parent household</label>
+            <label><input type="checkbox" value="5" data-k="Serious illness in the family"> Serious illness in the family</label>
+            <label><input type="checkbox" value="3" data-k="Siblings also studying"> Siblings also studying</label>
+            <label><input type="checkbox" value="4" data-k="Student works to pay own fees"> I work to pay my own fees</label>
+            <label><input type="checkbox" value="5" data-k="Recent loss, disaster or emergency"> Recent loss, disaster or emergency</label>
+          </div></div>
+      </div>
+
+      <div class="field"><label for="text">In your own words: what are you going through? <span class="hint">(optional)</span></label>
+        <textarea id="text" placeholder="For example: I can't pay my tuition fees and I'm worried all the time."></textarea></div>
+
+      <div class="actions">
+        <button class="primary" type="submit">Analyse</button>
+        <button class="ghost" type="button" id="ex1">Example: high strain</button>
+        <button class="ghost" type="button" id="ex2">Example: doing well</button>
+      </div>
+    </form>
+
+    <section class="card" id="out" aria-live="polite">
+      <h2>Result</h2>
+      <p class="empty">Fill in the form and press <b>Analyse</b>. Your answers are processed in this page only and are not sent anywhere.</p>
+    </section>
+  </div>
+
+  <p class="foot"><b>About the model.</b> A logistic regression trained on the Student Depression Dataset (27,870 students, self-reported survey answers). On a held-out test set it reached AUC 0.87 and caught about 89% of students labelled depressed at the chosen threshold. The financial-aid questionnaire and the text reading are fixed rules written by the project team, not learned models. This tool cannot diagnose anyone; if you are struggling, please talk to a counsellor, doctor or someone you trust.</p>
+</div>
+
+<script>
+const MODEL = /*MODEL*/null;
+
+// ---- Decision settings (design choices, not learned) ----
+const RISK_THRESHOLD = MODEL.threshold;   // chosen on training data to maximise F1
+const MODERATE_FROM  = 0.30;              // below this = lower risk
+const FINANCE_WORDS = ["fee","fees","tuition","loan","debt","afford","money","rent","hostel","scholarship","broke","bills","payment","salary","unpaid","installment","expensive","financial","financially","poor"];
+const DISTRESS_WORDS = ["hopeless","worthless","empty","numb","exhausted","overwhelmed","panic","anxious","anxiety","depressed","depression","lonely","alone","crying","cry","can't sleep","cannot sleep","stressed","burnout","give up","worried","afraid"];
+const SAFETY_RE = /\b(kill myself|end my life|suicide|suicidal|want to die|better off dead|hurt myself|self[- ]harm)\b/i;
+
+// ---- Build form widgets ----
+document.querySelectorAll(".seg").forEach(box=>{
+  const name=box.dataset.name;
+  for(let i=1;i<=5;i++){
+    box.insertAdjacentHTML("beforeend",`<label><input type="radio" name="${name}" value="${i}" ${i===3?"checked":""}><span>${i}</span></label>`);
+  }
+});
+const sleepSel=document.getElementById("sleep"), dietSel=document.getElementById("diet");
+MODEL.ordinal.find(o=>o.name==="Sleep Duration").order.forEach(v=>sleepSel.add(new Option(v,v)));
+MODEL.ordinal.find(o=>o.name==="Dietary Habits").order.forEach(v=>dietSel.add(new Option(v,v)));
+sleepSel.value="5-6 hours";
+
+// ---- Model: same maths as the scikit-learn pipeline ----
+function sigmoid(z){return 1/(1+Math.exp(-z));}
+function predict(a){
+  // a: {Age, Academic Pressure, CGPA, Study Satisfaction, Work/Study Hours, Financial Stress,
+  //     Sleep Duration, Dietary Habits, Gender, Degree Level, Family History of Mental Illness}
+  a["Pressure x FinStress"]=a["Academic Pressure"]*a["Financial Stress"];
+  let z=MODEL.intercept; const parts=[];
+  for(const f of MODEL.numeric){
+    let x=a[f.name]; if(x==null||isNaN(x)) x=f.median;
+    const v=(x-f.center)/f.scale; z+=f.coef*v; parts.push({name:f.name,c:f.coef*v});
+  }
+  for(const f of MODEL.ordinal){
+    let idx=f.order.indexOf(a[f.name]); if(idx<0) idx=f.order.indexOf(f.mode);
+    const v=(idx-f.mean)/f.scale; z+=f.coef*v; parts.push({name:f.name,c:f.coef*v});
+  }
+  for(const f of MODEL.nominal){
+    const val=a[f.name]; const c=f.columns[val]||0; z+=c; parts.push({name:f.name,c});
+  }
+  return {p:sigmoid(z),parts};
+}
+
+// ---- Text rules ----
+function countHits(text,words){
+  const t=text.toLowerCase(); const hit=[];
+  for(const w of words){ if(new RegExp("(^|[^a-z])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^a-z])").test(t)) hit.push(w); }
+  return hit;
+}
+
+// ---- Read the form ----
+const $=id=>document.getElementById(id);
+const radio=n=>Number(document.querySelector(`input[name=${n}]:checked`).value);
+function readForm(){
+  const num=(id,lo,hi)=>Math.min(hi,Math.max(lo,Number($(id).value)||lo));
+  return {
+    "Gender":$("gender").value, "Age":num("age",16,60), "Degree Level":$("degree").value,
+    "CGPA":num("cgpa",0,10)||null, "Academic Pressure":radio("pressure"), "Study Satisfaction":radio("satisfaction"),
+    "Financial Stress":radio("finance"), "Sleep Duration":$("sleep").value, "Dietary Habits":$("diet").value,
+    "Work/Study Hours":num("hours",0,12), "Family History of Mental Illness":$("family").value
+  };
+}
+
+// ---- Financial aid assessment (points are a design choice: the aid office should adjust them) ----
+const AID_PRIORITY_FROM = 50, AID_REVIEW_FROM = 25;
+const AID_OFFICE_DEFAULT = "";   // put the university aid office address here to pre-fill the email
+function aidAssessment(a,text,fin){
+  const sel=(id)=>{const e=$(id);return {pts:Number(e.value),label:e.options[e.selectedIndex].text};};
+  const income=sel("income"), fee=sel("fee"), earner=sel("earner");
+  const checked=(box)=>[...document.querySelectorAll("#"+box+" input:checked")].map(c=>({pts:Number(c.value),k:c.dataset.k}));
+  const debts=checked("debts"), circ=checked("circ");
+  const deps=Number($("deps").value)||1;
+  const depPts=deps>=4?5:deps>=2?2:0;
+  const stressPts=(a["Financial Stress"]-1)*1.25;
+  const sum=(l)=>l.reduce((s,x)=>s+x.pts,0);
+  const parts=[
+    {k:"Household income: "+income.label, pts:income.pts, on:income.pts>0},
+    {k:"Fees: "+fee.label, pts:fee.pts, on:fee.pts>0},
+    {k:"Main earner: "+earner.label, pts:earner.pts, on:earner.pts>0},
+    {k:"Debts: "+debts.map(d=>d.k).join(", "), pts:Math.min(20,sum(debts)), on:debts.length>0},
+    {k:"Family circumstances: "+circ.map(d=>d.k).join(", "), pts:Math.min(15,sum(circ)), on:circ.length>0},
+    {k:deps+" people depend on the household income", pts:depPts, on:depPts>0},
+    {k:"Self-rated financial stress "+a["Financial Stress"]+" of 5", pts:stressPts, on:stressPts>=2.5},
+  ];
+  const score=Math.min(100,Math.round(parts.reduce((s,x)=>s+x.pts,0)));
+  let tier=score>=AID_PRIORITY_FROM?"priority":score>=AID_REVIEW_FROM?"review":"none";
+  if(tier==="none" && fin.length>=2) tier="review";            // money worries in the text: ask for a review
+  // proof documents depend on what was answered
+  const docs=["Copy of CNIC / B-Form of the student and parent or guardian","Latest fee challan or dues statement from the university"];
+  if(income.pts>0 || earner.pts>0) docs.push("Income proof: salary slips, income certificate or affidavit of income");
+  if(earner.pts>=14) docs.push(earner.pts>=18?"Death certificate or medical reports of the main earner":"Job termination letter or proof of lost income");
+  if(debts.some(d=>/loan|Education/.test(d.k))) docs.push("Loan agreement and recent repayment statements");
+  if(debts.some(d=>/Medical/.test(d.k)) || circ.some(d=>/illness/.test(d.k))) docs.push("Medical reports and hospital bills");
+  if(debts.some(d=>/Informal/.test(d.k))) docs.push("Signed statement of the amount owed and to whom (verified by a guardian)");
+  if(circ.some(d=>/Siblings/.test(d.k))) docs.push("Fee receipts or enrolment letters of siblings");
+  if(circ.some(d=>/works/.test(d.k))) docs.push("Employment letter or pay proof of the student");
+  if(circ.some(d=>/Single/.test(d.k))) docs.push("Proof of guardianship or divorce / death certificate of the other parent");
+  return {score,tier,parts:parts.filter(x=>x.on),docs,deps,income,fee,earner,debts,circ};
+}
+
+// ---- Decide and render ----
+const LABEL={"Age":"Age","Academic Pressure":"Academic pressure","CGPA":"CGPA","Study Satisfaction":"Study satisfaction",
+ "Work/Study Hours":"Study hours","Financial Stress":"Financial stress","Pressure x FinStress":"Pressure and money stress together",
+ "Sleep Duration":"Sleep","Dietary Habits":"Eating habits","Gender":"Gender","Degree Level":"Study level","Family History of Mental Illness":"Family history"};
+
+let LAST=null;
+function analyse(a,text){
+  const {p,parts}=predict({...a});
+  const level=p>=RISK_THRESHOLD?"high":p>=MODERATE_FROM?"moderate":"low";
+  const finHits=countHits(text,FINANCE_WORDS), disHits=countHits(text,DISTRESS_WORDS);
+  const safety=SAFETY_RE.test(text);
+  const wellbeing = level==="high" || disHits.length>=2 || (level==="moderate" && disHits.length>=1) || safety;
+  const aid=aidAssessment(a,text,finHits);
+  return {p,level,parts,wellbeing,aid,safety,disHits,finHits,a,text};
+}
+
+function buildEmail(r,name,sid,includeNote){
+  const A=r.aid, L=[];
+  L.push("Dear Financial Aid Office,","");
+  L.push("I would like to request a review for financial aid. A short summary of my situation:","");
+  L.push("- Study level: "+$("degree").options[$("degree").selectedIndex].text);
+  L.push("- Household monthly income: "+A.income.label);
+  L.push("- People depending on it: "+A.deps);
+  L.push("- Fee status: "+A.fee.label);
+  L.push("- Main earner: "+A.earner.label);
+  if(A.debts.length) L.push("- Debts: "+A.debts.map(d=>d.k).join(", "));
+  if(A.circ.length) L.push("- Family circumstances: "+A.circ.map(d=>d.k).join(", "));
+  L.push("- Self-assessed need score: "+A.score+" / 100 (self-reported, not verified)");
+  if(includeNote && r.text.trim()) L.push("","In my own words: "+r.text.trim());
+  L.push("","I will provide these documents as proof:");
+  A.docs.forEach((d,i)=>L.push((i+1)+". "+d));
+  L.push("","Please let me know the next steps and any other documents you need.","","Regards,",name||"[Student name]","Student ID: "+(sid||"[ID]"));
+  return {subject:"Financial aid request - "+(name||"student")+(sid?" ("+sid+")":""), body:L.join("\n")};
+}
+
+function render(r){
+  LAST=r;
+  const pct=Math.round(r.p*100);
+  const badge={low:["b-low","Lower risk"],moderate:["b-mod","Moderate risk"],high:["b-high","Higher risk"]}[r.level];
+  const sorted=[...r.parts].sort((x,y)=>y.c-x.c);
+  const up=sorted.filter(x=>x.c>0.15).slice(0,3), down=sorted.filter(x=>x.c<-0.15).slice(-2).reverse();
+  const li=(x,cls)=>`<li><span>${LABEL[x.name]||x.name}</span><span class="${cls}">${cls==="up"?"raises":"lowers"} the score</span></li>`;
+  const wbText = r.wellbeing
+    ? (r.level==="high"?"Your answers put you above the risk threshold. Booking a session with a counsellor or well-being service is recommended."
+       :"Some of your answers and words suggest a check-in would help. A well-being session is suggested.")
+    : "Nothing here points to needing a session right now. Keep an eye on sleep, workload and how you feel.";
+  const A=r.aid, aidOn=A.tier!=="none";
+  const tierBadge={priority:'<span class="tier b-high">priority</span>',review:'<span class="tier b-mod">review</span>',none:""}[A.tier];
+  const aidBlock = aidOn ? `
+    <div class="rec on"><strong>✔ Financial aid suggested ${tierBadge}</strong>
+      Need score <b>${A.score}</b> / 100. ${A.parts.length?"Main reasons:":"Your written note mentions money worries."}
+      <ul class="docs">${A.parts.slice(0,5).map(x=>`<li>${x.k}</li>`).join("")}</ul>
+      <div style="margin-top:8px"><b>Proof the aid office will ask for:</b></div>
+      <ul class="docs">${A.docs.map(d=>`<li>${d}</li>`).join("")}</ul>
+      <div class="mail">
+        <b>Prepare your request email</b>
+        <label>Your name<input type="text" id="mName" placeholder="Full name"></label>
+        <label>Student ID<input type="text" id="mId" placeholder="e.g. 2021-CS-123"></label>
+        <label>Aid office email<input type="email" id="mTo" value="${AID_OFFICE_DEFAULT}" placeholder="financial.aid@your-university.edu"></label>
+        <label class="inl"><input type="checkbox" id="mNote"> Include my written note</label>
+        <div class="actions"><button type="button" class="primary" id="mSend">Open in my email app</button><button type="button" class="ghost" id="mCopy">Copy text</button></div>
+        <div class="preview" id="mPrev"></div>
+        <div class="hint" style="margin-top:6px">Your well-being score is never put in this email. You send it yourself and attach the documents; a person at the aid office decides.</div>
+      </div></div>` :
+    `<div class="rec off"><strong>Financial aid not suggested</strong>Need score ${A.score} / 100, below the review level of ${AID_REVIEW_FROM}. If money is still a worry, tell your department or the aid office directly.</div>`;
+  $("out").innerHTML=`
+    ${r.safety?`<div class="safety"><strong>Please reach out for support now.</strong><br>Your text mentions thoughts of harming yourself. You do not have to handle this alone: contact someone you trust, a doctor or counsellor, a crisis helpline in your country, or local emergency services. This page cannot provide emergency help.</div>`:""}
+    <h2>Result</h2>
+    <span class="badge ${badge[0]}">${badge[1]}</span>
+    <div class="score">${pct}%</div>
+    <div class="hint">model score for survey-reported depression (threshold ${Math.round(RISK_THRESHOLD*100)}%)</div>
+    <div class="meter"><i style="left:${Math.min(99,Math.max(1,pct))}%"></i><b style="left:${MODERATE_FROM*100}%"></b><b style="left:${RISK_THRESHOLD*100}%"></b></div>
+    <div class="legend"><span>0%</span><span>moderate ${Math.round(MODERATE_FROM*100)}%</span><span>risk ${Math.round(RISK_THRESHOLD*100)}%</span><span>100%</span></div>
+    <div class="rec ${r.wellbeing?"on":"off"}"><strong>${r.wellbeing?"✔ ":""}Well-being session ${r.wellbeing?"suggested":"not needed now"}</strong>${wbText}</div>
+    ${aidBlock}
+    <h2 style="margin-top:18px">What moved the depression score</h2>
+    <ul class="factors">${up.map(x=>li(x,"up")).join("")}${down.map(x=>li(x,"down")).join("")}${!up.length&&!down.length?'<li><span>No single answer stands out</span><span></span></li>':""}</ul>
+    <p class="note">The depression score comes from the trained model using the form answers only. The financial need score is a points table (not learned) that the aid office can adjust. Your free text is read by simple word rules and can only add a suggestion, never lower one.</p>`;
+  if(aidOn){
+    const upd=()=>{const m=buildEmail(r,$("mName").value,$("mId").value,$("mNote").checked);$("mPrev").textContent="Subject: "+m.subject+"\n\n"+m.body;return m;};
+    ["mName","mId","mNote"].forEach(i=>$(i).addEventListener("input",upd)); upd();
+    $("mSend").onclick=()=>{const m=upd(); const to=$("mTo").value.trim();
+      location.href="mailto:"+encodeURIComponent(to)+"?subject="+encodeURIComponent(m.subject)+"&body="+encodeURIComponent(m.body);};
+    $("mCopy").onclick=async()=>{const m=upd(); try{await navigator.clipboard.writeText("Subject: "+m.subject+"\n\n"+m.body);$("mCopy").textContent="Copied";}catch(e){$("mCopy").textContent="Select the text above and copy";}};
+  }
+}
+
+$("form").addEventListener("submit",e=>{e.preventDefault(); render(analyse(readForm(),$("text").value));});
+
+function fill(v){
+  $("gender").value=v.gender; $("age").value=v.age; $("degree").value=v.degree; $("cgpa").value=v.cgpa;
+  document.querySelector(`input[name=pressure][value="${v.pressure}"]`).checked=true;
+  document.querySelector(`input[name=satisfaction][value="${v.sat}"]`).checked=true;
+  document.querySelector(`input[name=finance][value="${v.fin}"]`).checked=true;
+  $("income").value=v.income||"0"; $("fee").value=v.fee||"0"; $("earner").value=v.earner||"0"; $("deps").value=v.deps||4;
+  document.querySelectorAll("#debts input,#circ input").forEach(c=>c.checked=(v.checks||[]).includes(c.dataset.k));
+  $("sleep").value=v.sleep; $("diet").value=v.diet; $("hours").value=v.hours; $("family").value=v.family; $("text").value=v.text;
+  render(analyse(readForm(),$("text").value));
+}
+$("ex1").onclick=()=>fill({gender:"Female",age:21,degree:"Bachelor",cgpa:7.1,pressure:5,sat:2,fin:5,sleep:"Less than 5 hours",diet:"Unhealthy",hours:10,family:"Yes",income:"25",fee:"20",earner:"14",deps:5,checks:["Family loan or bank loan","Informal or moneylender debt","Siblings also studying"],text:"I can't pay my tuition fees and the loan is stressing me out. I feel overwhelmed and alone."});
+$("ex2").onclick=()=>fill({gender:"Male",age:22,degree:"Bachelor",cgpa:8.4,pressure:2,sat:4,fin:1,sleep:"7-8 hours",diet:"Healthy",hours:5,family:"No",text:"Classes are going fine and I have time for friends."});
+</script>
+</body>
+</html>
