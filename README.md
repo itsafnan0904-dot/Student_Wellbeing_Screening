@@ -4,7 +4,7 @@ emoji: 🩺
 colorFrom: green
 colorTo: blue
 sdk: static
-app_file: app/index.html
+app_file: index.html
 pinned: false
 ---
 
